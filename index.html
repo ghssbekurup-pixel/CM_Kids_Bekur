@@ -1,1 +1,718 @@
-cm_kids_quiz.html
+```html
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHSS BEKUR - CM Kids Scholarship (UP) ഓൺലൈൻ പരിശീലന വേദി</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Malayalam & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Malayalam"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+            min-height: 100vh;
+        }
+        /* Smooth transitions for interactive elements */
+        .option-btn {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(14, 165, 233, 0.15);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        /* Fade in animation for screens */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen antialiased">
+
+    <!-- Main Container -->
+    <div id="app" class="flex-grow flex flex-col w-full max-w-4xl mx-auto px-4 py-6 sm:py-8">
+        
+        <!-- Header with prominent GHSS BEKUR branding -->
+        <header class="text-center mb-8 animate-fade-in">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-lg mb-3">
+                <!-- Graduation Cap SVG Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+            </div>
+            
+            <!-- School Name Badge -->
+            <div class="mb-3">
+                <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-extrabold text-sm sm:text-base tracking-wider shadow-md uppercase">
+                    🏫 GHSS BEKUR
+                </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-1.5">
+                CM Kids Scholarship (UP)
+            </h1>
+            <p class="text-lg sm:text-xl font-bold text-blue-700">
+                ഓൺലൈൻ പരിശീലന വേദി
+            </p>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1 font-semibold">
+                Basic Science • Malayalam Medium • GHSS BEKUR
+            </p>
+        </header>
+
+        <!-- VIEW 1: HOME SCREEN / CHAPTER SELECTION -->
+        <main id="home-screen" class="animate-fade-in">
+            <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-5 sm:p-6 shadow-sm border border-blue-100 mb-6 text-center">
+                <p class="text-slate-700 font-semibold text-base sm:text-lg">
+                    പഠിക്കാനും പരിശീലിക്കാനും താഴെ നൽകിയിരിക്കുന്ന അധ്യായങ്ങളിൽ ഒന്ന് തിരഞ്ഞെടുക്കുക 👇
+                </p>
+                <p id="total-questions-badge" class="text-xs sm:text-sm text-blue-600 font-bold mt-1.5">
+                    ആകെ 113 ചോദ്യങ്ങൾ • 7 അധ്യായങ്ങൾ
+                </p>
+            </div>
+
+            <!-- Chapters Grid -->
+            <div id="chapters-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+                <!-- Chapter cards dynamically injected here -->
+            </div>
+        </main>
+
+        <!-- VIEW 2: QUIZ INTERFACE -->
+        <main id="quiz-screen" class="hidden animate-fade-in flex-col">
+            <!-- Top Navigation Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <button onclick="goHome()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-slate-700 font-bold text-sm shadow-sm border border-slate-200 hover:bg-slate-50 active:scale-95 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    ഹോം (Chapters)
+                </button>
+
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-sm">
+                    <span>⭐ സ്കോർ:</span>
+                    <span id="live-score" class="bg-white/20 px-2.5 py-0.5 rounded-lg font-extrabold">0</span>
+                </div>
+            </div>
+
+            <!-- Quiz Card -->
+            <div class="bg-white rounded-3xl shadow-xl border border-blue-100 overflow-hidden">
+                <!-- Chapter Badge & Progress Bar -->
+                <div class="bg-slate-50 px-5 sm:px-6 py-4 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span id="quiz-chapter-title" class="text-xs sm:text-sm font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                            Chapter Title
+                        </span>
+                        <span id="question-counter" class="text-sm font-bold text-slate-600">
+                            ചോദ്യം 1 / 17
+                        </span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-500 rounded-full transition-all duration-500 ease-out" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <!-- Question Content -->
+                <div class="p-5 sm:p-8">
+                    <h2 id="question-text" class="text-lg sm:text-xl md:text-2xl font-bold text-slate-900 leading-relaxed mb-6">
+                        ചോദ്യം ഇവിടെ കാണാം...
+                    </h2>
+
+                    <!-- Options Container -->
+                    <div id="options-container" class="flex flex-col gap-3 sm:gap-3.5">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <!-- Instant Feedback Box -->
+                    <div id="feedback-box" class="hidden mt-6 p-4 rounded-2xl border flex items-center gap-3 animate-fade-in">
+                        <div id="feedback-icon" class="shrink-0"></div>
+                        <div>
+                            <p id="feedback-title" class="font-bold text-base sm:text-lg"></p>
+                            <p id="feedback-subtitle" class="text-sm mt-0.5 font-medium"></p>
+                        </div>
+                    </div>
+
+                    <!-- Next Button -->
+                    <div class="mt-6 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-base shadow-lg hover:from-blue-700 hover:to-indigo-700 active:scale-95 transition">
+                            അടുത്ത ചോദ്യം
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- VIEW 3: RESULTS SCREEN -->
+        <main id="results-screen" class="hidden animate-fade-in">
+            <div class="bg-white rounded-3xl shadow-xl border border-blue-100 p-6 sm:p-10 text-center max-w-xl mx-auto">
+                <div id="result-emoji" class="text-6xl mb-4">🎉</div>
+                <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+                    അഭിനന്ദനങ്ങൾ!
+                </h2>
+                <p id="result-chapter" class="text-sm font-bold text-blue-600 mb-6">
+                    Chapter Name
+                </p>
+
+                <!-- Score Box -->
+                <div class="bg-gradient-to-br from-blue-50 to-emerald-50 rounded-3xl p-6 mb-6 border border-blue-100">
+                    <div class="text-5xl sm:text-6xl font-extrabold text-blue-700 mb-2">
+                        <span id="final-score">0</span><span class="text-3xl text-blue-400"> / </span><span id="final-total" class="text-3xl text-blue-500">17</span>
+                    </div>
+                    <div class="inline-block bg-white px-4 py-1 rounded-full shadow-sm border border-blue-100 text-sm font-bold text-slate-700">
+                        <span id="final-percentage">0%</span> ശരിയുത്തരങ്ങൾ
+                    </div>
+                </div>
+
+                <p id="result-message" class="text-slate-600 text-base sm:text-lg mb-8 leading-relaxed font-medium">
+                    Encouraging message goes here.
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
+                    <button onclick="retryChapter()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold shadow-md hover:from-blue-700 hover:to-indigo-700 active:scale-95 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        വീണ്ടും ശ്രമിക്കുക
+                    </button>
+                    <button onclick="goHome()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-100 text-slate-800 font-bold border border-slate-200 hover:bg-slate-200 active:scale-95 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                        മറ്റൊരു അധ്യായം
+                    </button>
+                </div>
+
+                <!-- School Branding Footer inside Results Card -->
+                <div class="pt-4 border-t border-slate-100 text-xs sm:text-sm font-bold text-indigo-700 tracking-wide">
+                    Prepared by GHSS Bekur
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="text-center py-6 px-4 text-xs sm:text-sm text-slate-500 font-semibold">
+        Prepared by GHSS Bekur • CM Kids Scholarship (UP) Study Material • അടിസ്ഥാന ശാസ്ത്രം
+    </footer>
+
+    <!-- Application Data & Logic -->
+    <script>
+        /**
+         * Complete Expanded Question Bank for all 7 chapters (Chapters 4 to 10)
+         * Each question has: q (Malayalam text), options (array of 4), answer (0-based index)
+         */
+        const chaptersData = [
+            {
+                id: 4,
+                number: "അധ്യായം 4",
+                title: "പ്രകാശം പ്രതിപതിക്കുമ്പോൾ",
+                subtitle: "Reflection of Light",
+                color: "from-amber-400 to-orange-500",
+                bgLight: "bg-amber-50",
+                borderLight: "border-amber-200",
+                textDark: "text-amber-700",
+                icon: "💡",
+                questions: [
+                    { q: "സബ്‌മറൈനുകളിൽ ഉപയോഗിക്കുന്ന ഉപകരണം ഏത്?", options: ["കാലിഡോസ്കോപ്പ്", "ടെലിസ്കോപ്പ്", "ബൈനോക്കുലർ", "പെരിസ്കോപ്പ്"], answer: 3 },
+                    { q: "ആംബുലൻസ് എന്ന വാഹനത്തിൽ മുന്നിൽ പോകുന്ന വാഹനത്തിന്റെ ഡ്രൈവർ കണ്ണാടിയിലൂടെ നോക്കുമ്പോൾ 'AMBULANCE' എന്ന് വായിക്കാനാവുന്നതിന് കാരണം?", options: ["വാഹനവും കണ്ണാടിയും തമ്മിൽ അകലമുള്ളതിനാൽ", "വിസരണം", "പാർശ്വിക വിപര്യയം", "ആവർത്തന പ്രതിപതനം"], answer: 2 },
+                    { q: "നിശ്ചലമായ ജലോപരിതലത്തിൽ മരത്തിന്റെ പ്രതിബിംബം കാണുന്നതിനു കാരണം?", options: ["ക്രമപ്രതിപതനം", "വിസരിത പ്രതിപതനം", "പാർശ്വിക വിപര്യയം", "പ്രകീർണ്ണനം"], answer: 0 },
+                    { q: "താഴെ പറയുന്നവയിൽ തെറ്റായ പ്രസ്താവന ഏത്?", options: ["വായു സുതാര്യ വസ്തുവാണ്", "മണ്ണ് അതാര്യ വസ്തുവാണ്", "കലങ്ങിയ വെള്ളം അർദ്ധതാര്യ വസ്തുവാണ്", "ഹാർഡ്ബോർഡ് അർദ്ധതാര്യ വസ്തുവാണ്"], answer: 3 },
+                    { q: "കാലിഡോസ്കോപ്പിലെ മായക്കാഴ്ചകൾക്ക് നിദാനം ഏതു തത്വമാണ്?", options: ["പാർശ്വിക വിപര്യയം", "ആവർത്തന പ്രതിപതനം", "പ്രകീർണ്ണനം", "വിസരണം"], answer: 1 },
+                    { q: "രണ്ടു സമതല ദർപ്പണങ്ങൾക്കിടയിലെ കോണളവ് 60° യായാൽ ഉണ്ടാകുന്ന പ്രതിബിംബങ്ങളുടെ എണ്ണം?", options: ["6", "5", "3", "2"], answer: 1 },
+                    { q: "തെളിഞ്ഞ ജലമുള്ള കുളത്തിന്റെ അടിഭാഗം നമുക്ക് കാണാൻ കഴിയുന്നതിനു കാരണമായ പ്രതിഭാസം?", options: ["പ്രതിപതനം", "അപവർത്തനം", "പ്രകീർണ്ണനം", "നേർരേഖാസഞ്ചാരം"], answer: 0 },
+                    { q: "രണ്ട് സമതലദർപ്പണങ്ങൾ ഏത് കോണളവിൽ വച്ചാലാണ് 2 പ്രതിബിംബങ്ങൾ ലഭിക്കുക?", options: ["360°", "90°", "120°", "180°"], answer: 2 },
+                    { q: "ഓടിട്ട വീടുകളിൽ മുറിക്കകത്ത് വെളിച്ചം ലഭിക്കാൻ ഒരു ഓട് മാറ്റി അവിടെ ഗ്ലാസ് കഷണം വയ്ക്കാറുണ്ട്. ഇതിന്റെ കാരണം?", options: ["ഗ്ലാസ് അതാര്യവസ്തുവാണ്", "ഗ്ലാസ് സുതാര്യവസ്തുവാണ്", "ഗ്ലാസ് അർദ്ധതാര്യ വസ്തുവാണ്", "ഗ്ലാസ് പ്രകാശതീവ്രത വർധിപ്പിക്കുന്നു"], answer: 1 },
+                    { q: "ഉപയോഗിച്ച് പഴകിയ സ്റ്റീൽ പാത്രത്തിൽ പ്രതിബിംബത്തിന്റെ വ്യക്തത കുറയാൻ കാരണം?", options: ["ക്രമപ്രതിപതനം കൂടുന്നതിനാൽ", "ക്രമപ്രതിപതനം കുറയുന്നതിനാൽ", "വിസരിത പ്രതിപതനം കൂടുന്നതിനാൽ", "വിസരിത പ്രതിപതനം കുറയുന്നതിനാൽ"], answer: 1 },
+                    { q: "രണ്ട് ദർപ്പണങ്ങളുടെ ഇടയിലെ കോൺ പൂജ്യമായാൽ പ്രതിബിംബങ്ങളുടെ എണ്ണം?", options: ["0", "അനന്തം", "10", "100"], answer: 1 },
+                    { q: "ആറന്മുളക്കണ്ണാടി ഏതുതരം ദർപ്പണമാണ്?", options: ["കോൺകേവ്", "കോൺവെക്സ്", "സമതലം", "ഇവയൊന്നുമല്ല"], answer: 2 },
+                    { q: "ചുവടെ നൽകുന്നവയിൽ ഏത് സെറ്റ് അക്ഷരങ്ങളാണ് കണ്ണാടിക്ക് അഭിമുഖമായി പിടിച്ചാൽ പാർശ്വിക വിപര്യയം കാണിക്കാത്തത്?", options: ["SAT", "AOT", "ANX", "MZX"], answer: 1 },
+                    { q: "ഒരു ദർപ്പണത്തിൽ തട്ടി തിരിച്ചു പോകുന്ന രശ്മിയെ എന്തു പറയുന്നു?", options: ["കിരണം", "പതനകിരണം", "പ്രതിപതന രശ്മി", "വിസരിത പ്രതിപതനം"], answer: 2 },
+                    { q: "ദർപ്പണത്തിൽ പതിക്കുന്ന രശ്മിയുടെ പതന കോൺ 60° ആണെങ്കിൽ പ്രതിപതനകോൺ എത്രയാണ്?", options: ["40°", "60°", "80°", "30°"], answer: 1 },
+                    { q: "പകൽ സമയത്ത് മുറികൾക്കുള്ളിൽ പ്രകാശം ലഭിക്കുന്നതിന് കാരണമെന്ത്?", options: ["ക്രമപ്രതിപതനം", "വിസരിത പ്രതിപതനം", "പാർശ്വിക വിപര്യയം", "അപവർത്തനം"], answer: 1 },
+                    { q: "പ്രതിപതനപ്രതലം അകത്തേക്കു വളഞ്ഞ ദർപ്പണം ഏത്?", options: ["സിലിണ്ട്രിക്കൽ ദർപ്പണം", "കോൺവെക്സ് ദർപ്പണം", "കോൺകേവ് ദർപ്പണം", "സമതലദർപ്പണം"], answer: 2 }
+                ]
+            },
+            {
+                id: 5,
+                number: "അധ്യായം 5",
+                title: "മനുഷ്യശരീരം ഒരു വിസ്മയം (ദഹനവും ശ്വസനവും)",
+                subtitle: "Digestion & Respiration",
+                color: "from-rose-400 to-pink-600",
+                bgLight: "bg-rose-50",
+                borderLight: "border-rose-200",
+                textDark: "text-rose-700",
+                icon: "🫁",
+                questions: [
+                    { q: "ശ്വസനവ്യവസ്ഥയുടെ ഭാഗമല്ലാത്തത് ഏത്?", options: ["ലോമിക", "നാസാദ്വാരം", "ശ്വാസനാളം", "വായു അറകൾ"], answer: 0 },
+                    { q: "ത്വക്കിലൂടെ ശ്വസിക്കുന്ന ജീവി:", options: ["മണ്ണിര", "മത്സ്യം", "പാറ്റ", "മനുഷ്യൻ"], answer: 0 },
+                    { q: "ശ്വാസകോശത്തിന്റെ സങ്കോചവികാസങ്ങളെ നിയന്ത്രിക്കുന്ന ശരീര ഭാഗം ഏത്?", options: ["വാരിയെല്ലുകൾ", "ശ്വാസനാളം", "ശ്വസനി", "ഡയഫ്രം"], answer: 3 },
+                    { q: "ശ്വസനവ്യവസ്ഥയുടെയും ദഹന വ്യവസ്ഥയുടെയും പൊതുവായ ഭാഗം:", options: ["ഗ്രസനി", "അന്നനാളം", "വായ", "മൂക്ക്"], answer: 0 },
+                    { q: "ബുക്ക് ലംഗ്സ് ശ്വസനാവയവം ആയ ജീവി ഏത്?", options: ["മണ്ണിര", "പാറ്റ", "മത്സ്യം", "ചിലന്തി"], answer: 3 },
+                    { q: "ശ്വാസകോശവുമായി ബന്ധമില്ലാത്ത രോഗം:", options: ["കോളറ", "ആസ്ത്മ", "ന്യുമോണിയ", "ബ്രോങ്കൈറ്റിസ്"], answer: 0 },
+                    { q: "അമീബയിൽ വാതകങ്ങളുടെ കൈമാറ്റത്തിന് സഹായിക്കുന്ന ഭാഗം ഏത്?", options: ["കോശദ്രവ്യം", "കോശസ്തരം", "മർമം", "വായു അറ"], answer: 1 },
+                    { q: "മത്സ്യത്തിലെ ശ്വസനാവയവം:", options: ["ത്വക്ക്", "ശ്വാസകോശം", "ഹൃദയം", "ശകുലങ്ങൾ"], answer: 3 },
+                    { q: "ഗ്രാനൈറ്റ് ക്വാറിയിൽ പണിയെടുക്കുന്ന തൊഴിലാളികൾക്ക് കൂടുതലായും കണ്ടു വരുന്ന രോഗം:", options: ["ബ്രോങ്കൈറ്റിസ്", "ആസ്ത്മ", "സിലിക്കോസിസ്", "ന്യുമോണിയ"], answer: 2 },
+                    { q: "മനുഷ്യൻ ആഹാര വസ്തുക്കൾ കടിച്ചു കീറാൻ ഉപയോഗിക്കുന്ന പല്ല് ഏത്?", options: ["ഉളിപ്പല്ല്", "കോമ്പല്ല്", "ചർവണകം", "അഗ്രചർവണകം"], answer: 1 },
+                    { q: "വായയെ ആമാശയവുമായി ബന്ധിക്കുന്ന ഭാഗമാണ്:", options: ["അന്നനാളം", "ആഗ്നേയ ഗ്രന്ഥി", "കരൾ", "വില്ലസ്"], answer: 0 },
+                    { q: "ചെറുകുടലിന്റെ ഭിത്തിയിൽ വിരലിന്റെ ആകൃതിയിൽ കാണപ്പെടുന്ന ഭാഗത്തിന് പറയുന്ന പേരെന്ത്?", options: ["ആമാശയം", "ആഗ്നേയ ഗ്രന്ഥി", "കരൾ", "വില്ലസ്"], answer: 3 },
+                    { q: "ആഹാരത്തിന്റെ ദഹനം പൂർത്തിയാകുന്നത് എവിടെവെച്ചാണ്?", options: ["ആമാശയം", "അന്നനാളം", "ചെറുകുടൽ", "വൻകുടൽ"], answer: 2 },
+                    { q: "കുട്ടികളിലെ പാൽപ്പല്ലുകളുടെ എണ്ണം?", options: ["20", "24", "28", "32"], answer: 0 },
+                    { q: "ദഹനവ്യവസ്ഥയിൽ ജലം ആഗിരണം ചെയ്യപ്പെടുന്നത് എവിടെവച്ചാണ്?", options: ["അന്നനാളം", "ആമാശയം", "ചെറുകുടൽ", "വൻകുടൽ"], answer: 3 },
+                    { q: "ദന്തക്ഷയത്തിന് ഇടയാക്കുന്ന ബാക്ടീരിയകൾ ഉത്പാദിപ്പിക്കുന്ന ആസിഡ്?", options: ["ലാക്ടിക് ആസിഡ്", "സിട്രിക് ആസിഡ്", "ഫോർമിക് ആസിഡ്", "അസെറ്റിക് ആസിഡ്"], answer: 0 },
+                    { q: "ചെറുകുടലിന്റെ നീളം എത്ര?", options: ["3 - 4 മീറ്റർ", "5 - 6 മീറ്റർ", "8 - 10 മീറ്റർ", "10 - 12 മീറ്റർ"], answer: 1 }
+                ]
+            },
+            {
+                id: 6,
+                number: "അധ്യായം 6",
+                title: "താപം നിത്യജീവിതത്തിൽ",
+                subtitle: "Heat in Daily Life",
+                color: "from-orange-500 to-red-500",
+                bgLight: "bg-orange-50",
+                borderLight: "border-orange-200",
+                textDark: "text-orange-700",
+                icon: "🌡️",
+                questions: [
+                    { q: "സൂര്യന്റെ താപം ഭൂമിയിൽ എത്തുന്ന വിധം:", options: ["ചാലനം", "സംവഹനം", "വികിരണം", "ഇവയേതുമല്ല"], answer: 2 },
+                    { q: "ശരീരതാപനില അളക്കാൻ ഉപയോഗിക്കുന്ന ഉപകരണം:", options: ["ലബോറട്ടറി തെർമോമീറ്റർ", "സ്ഫിഗ്മോമാനോമീറ്റർ", "ക്ലിനിക്കൽ തെർമോമീറ്റർ", "ഇവയേതുമല്ല"], answer: 2 },
+                    { q: "ഖരവസ്തുക്കളിൽ താപം പ്രേഷണം ചെയ്യപ്പെടുന്ന രീതി:", options: ["ചാലനം", "സംവഹനം", "വികിരണം", "ഇവയേതുമല്ല"], answer: 0 },
+                    { q: "കോൺക്രീറ്റ് ചെയ്ത പാളങ്ങൾക്കിടയിലും റെയിൽവേ പാളങ്ങൾക്കിടയിലും വിടവുകൾ കൊടുത്തിരിക്കുന്നത് എന്തിനാണ്?", options: ["യാത്ര സുഗമമാക്കാൻ", "ഘർഷണം കുറയ്ക്കാൻ", "താപീയ വികാസം മൂലമുണ്ടാകുന്ന വളയൽ ഒഴിവാക്കാൻ", "ഇവയേതുമല്ല"], answer: 2 },
+                    { q: "സാധാരണ അവസ്ഥയിൽ മനുഷ്യന്റെ ശരീരതാപനില:", options: ["35°C", "36°C", "37°C", "38°C"], answer: 2 },
+                    { q: "ചാലനം വഴിയുള്ള താപനഷ്ടം കുറയ്ക്കാൻ ചൂടാറാപ്പെട്ടിയ്ക്കകത്ത് ഉപയോഗിക്കുന്നത് എന്ത്?", options: ["ലോഹപ്പെട്ടി", "ഗ്ലാസ്", "തെർമോകോൾ", "ശൂന്യമായ ഭാഗം"], answer: 2 },
+                    { q: "മാധ്യമത്തിന്റെ സഹായമില്ലാതെ താപം പ്രേഷണം ചെയ്യപ്പെടുന്ന രീതി:", options: ["ചാലനം", "സംവഹനം", "വികിരണം", "ഇവയേതുമല്ല"], answer: 2 },
+                    { q: "മികച്ച താപചാലകം:", options: ["വെള്ളി", "ചെമ്പ്", "അലുമിനിയം", "ഇരുമ്പ്"], answer: 0 },
+                    { q: "ശരിയായ ജോഡിയെ കണ്ടെത്തുക:", options: ["കടൽക്കാറ്റ് പകൽ സമയത്ത്, കരക്കാറ്റ് രാത്രിയിൽ", "കടൽക്കാറ്റ് താപീയവികാസം, കരക്കാറ്റ് താപീയ ചുരുങ്ങൽ", "കടൽക്കാറ്റ് കിഴക്കോട്ട്, കരക്കാറ്റ് പടിഞ്ഞാറോട്ട്", "കടൽക്കാറ്റ് കടലിലേക്ക്, കരക്കാറ്റ് കരയിലേക്ക്"], answer: 0 },
+                    { q: "തെർമോമീറ്ററിൽ ഉപയോഗിക്കുന്ന ലോഹം?", options: ["അലുമിനിയം", "വെള്ളി", "മെർക്കുറി", "നിക്കൽ"], answer: 2 },
+                    { q: "ജലത്തിന്റെ തിളനില:", options: ["0°C", "20°C", "110°C", "100°C"], answer: 3 },
+                    { q: "മെർക്കുറി തെർമോമീറ്റർ ആദ്യമായി നിർമിച്ചത്:", options: ["നിക്കോളാസ് ടെസ്ല", "ജെയിംസ് പ്രെസ്കോട്ട് ജൂൾ", "ടോറിസെല്ലി", "ഗബ്രിയേൽ ഫാരൻഹീറ്റ്"], answer: 3 },
+                    { q: "താപനില 37°C = ______ °F:", options: ["37°F", "98°F", "98.6°F", "73°F"], answer: 2 },
+                    { q: "തെർമ്മോഫ്ളാസ്കിൽ ഏതെല്ലാം താപനഷ്ടങ്ങൾ തടയപ്പെടുന്നുണ്ട്?", options: ["ചാലനം, സംവഹനം, വികിരണം", "ചാലനം, സംവഹനം", "സംവഹനം, വികിരണം", "വികിരണം, ചാലനം"], answer: 0 },
+                    { q: "വലിച്ചു കെട്ടിയ വൈദ്യുതകമ്പികൾ വേനൽക്കാലത്ത് അയയുന്നു. കാരണം?", options: ["ഉയർന്ന അളവിലുള്ള വൈദ്യുതി പ്രവഹിക്കുന്നത് മൂലം", "കമ്പിയുടെ താപീയ വികാസം മൂലം", "കമ്പിയുടെ ബലം നഷ്ടപ്പെടുന്നത് മൂലം", "വൈദ്യുതി എളുപ്പത്തിൽ പ്രവഹിക്കാൻ"], answer: 1 },
+                    { q: "താപനിലയുടെ അന്താരാഷ്ട്ര യൂണിറ്റ്:", options: ["സെൽഷ്യസ്", "ഫാരൻഹീറ്റ്", "കെൽവിൻ", "ജൂൾ"], answer: 2 }
+                ]
+            },
+            {
+                id: 7,
+                number: "അധ്യായം 7",
+                title: "രക്തപര്യയനം, വിസർജനം, നാഡീയ ഏകോപനം",
+                subtitle: "Circulation, Excretion, Nervous System",
+                color: "from-red-500 to-rose-700",
+                bgLight: "bg-red-50",
+                borderLight: "border-red-200",
+                textDark: "text-red-700",
+                icon: "❤️",
+                questions: [
+                    { q: "തന്നിരിക്കുന്ന അവയവങ്ങളിൽ വിസർജനത്തിനു സഹായിക്കാത്തത് ഏത്?", options: ["വൃക്ക", "കരൾ", "ഹൃദയം", "ശ്വാസകോശം"], answer: 2 },
+                    { q: "വൃക്കയിൽ നിന്നും മൂത്രാശയത്തിലേക്ക് മൂത്രം വഹിക്കുന്ന കുഴൽ?", options: ["മൂത്രവാഹി", "മൂത്രാശയം", "നെഫ്രോൺ", "വൃക്കാനാളി"], answer: 0 },
+                    { q: "മൂത്രത്തിൽ അമിതമായി ഗ്ലൂക്കോസ് അഥവാ പഞ്ചസാര അടങ്ങിയിരിക്കുന്ന അസുഖം?", options: ["പ്രമേഹം", "രക്തസമ്മർദ്ദം", "വൃക്കാ രോഗം", "കരൾ രോഗം"], answer: 0 },
+                    { q: "ശരീരത്തിൽ നിന്ന് പുറന്തള്ളുന്നത് വരെ മൂത്രം ശേഖരിക്കുന്ന ശരീരഭാഗം?", options: ["വൃക്കകൾ", "മൂത്രവാഹി", "മൂത്രാശയം", "മൂത്രനാളി"], answer: 2 },
+                    { q: "ഹൃദയത്തിൽനിന്ന് ഓക്സിജൻ കൂടുതൽ അടങ്ങിയ രക്തം ശരീരത്തിന്റെ വിവിധ ഭാഗങ്ങളിലേക്ക് കൊണ്ടുപോകുന്ന കുഴലുകൾ?", options: ["ധമനികൾ", "സിരകൾ", "ലോമികകൾ", "നാഡികൾ"], answer: 0 },
+                    { q: "കനംകുറഞ്ഞ ഭിത്തിയുള്ള രക്തക്കുഴൽ?", options: ["ധമനികൾ", "സിരകൾ", "ലോമികകൾ", "നാഡികൾ"], answer: 2 },
+                    { q: "ഓക്സിജൻ വഹിക്കുന്ന രക്തകോശം തന്നിരിക്കുന്നവയിൽ ഏതാണ്?", options: ["ചുവന്ന രക്തകോശം", "വെളുത്ത രക്തകോശം", "പ്ലേറ്റ്ലെറ്റ്", "പ്ലാസ്മ"], answer: 0 },
+                    { q: "കാർബൺ ഡൈഓക്സൈഡ് കൂടുതൽ കലർന്ന രക്തം ഹൃദയത്തിലേക്ക് കൊണ്ടുവരുന്ന രക്തകുഴലുകൾ ഏതാണ്?", options: ["ധമനികൾ", "സിരകൾ", "ലോമികകൾ", "നാഡികൾ"], answer: 1 },
+                    { q: "മസ്തിഷ്കത്തെ ആവരണം ചെയ്തിരിക്കുന്ന മൂന്ന് സ്തരങ്ങൾക്ക് പറയുന്ന പേര്?", options: ["പെരികാർഡിയം", "മെനിഞ്ജസ്", "പ്ലൂറ", "ഇവയിലേതുമല്ല"], answer: 1 },
+                    { q: "ഡയാലിസിസ് ഏത് അവയവവുമായി ബന്ധപ്പെട്ടിരിക്കുന്നു?", options: ["വൃക്കകൾ", "കരൾ", "ഹൃദയം", "മസ്തിഷ്കം"], answer: 0 },
+                    { q: "മനുഷ്യശരീരത്തിലെ ഏറ്റവും വലിയ ഗ്രന്ഥി?", options: ["കരൾ", "ശ്വാസകോശം", "ത്വക്ക്", "വൃക്ക"], answer: 0 },
+                    { q: "മനുഷ്യശരീരത്തിൽ അമോണിയയെ യൂറിയ ആക്കി മാറ്റുന്ന അവയവം?", options: ["മസ്തിഷ്കം", "ശ്വാസകോശം", "ഹൃദയം", "കരൾ"], answer: 3 },
+                    { q: "ന്യൂറോൺ എന്നത്:", options: ["വൃക്കാകോശം", "രക്തകോശം", "നാഡീകോശം", "വായു അറ"], answer: 2 },
+                    { q: "രക്തപര്യയനം കണ്ടെത്തിയ ശാസ്ത്രജ്ഞൻ?", options: ["റെനെ ലെനക്ക്", "കാൾ ലാൻ സ്റ്റൈനർ", "വില്യം ഹാർവി", "MS സ്വാമിനാഥൻ"], answer: 2 },
+                    { q: "ഹീമോഗ്ലോബിന്റെ അഭാവം മൂലം ഉണ്ടാവുന്ന അസുഖം ഏത്?", options: ["അനീമിയ", "ലുക്കീമിയ", "പ്രമേഹം", "അലർജി"], answer: 0 },
+                    { q: "രക്തത്തിൽ അടങ്ങിയിരിക്കുന്ന ലോഹം:", options: ["സ്റ്റീൽ", "അലുമിനിയം", "ചെമ്പ്", "ഇരുമ്പ്"], answer: 3 }
+                ]
+            },
+            {
+                id: 8,
+                number: "അധ്യായം 8",
+                title: "നിഴലും പ്രകാശവും ആകാശവിസ്മയങ്ങൾ",
+                subtitle: "Shadows, Light & Sky Wonders",
+                color: "from-indigo-500 to-purple-600",
+                bgLight: "bg-indigo-50",
+                borderLight: "border-indigo-200",
+                textDark: "text-indigo-700",
+                icon: "🌙",
+                questions: [
+                    { q: "ഗ്രഹണങ്ങളെ കുറിച്ചുള്ള പഠനത്തിന്റെ ശാസ്ത്രീയമായ പദം?", options: ["ഗ്രഹണശാസ്ത്രം", "ചാന്ദ്രശാസ്ത്രം", "സൗരശാസ്ത്രം", "ജ്യോതിശാസ്ത്രം"], answer: 3 },
+                    { q: "ചന്ദ്രഗ്രഹണത്തിനു കാരണം:", options: ["ചന്ദ്രൻ ഭൂമിയുടെ നിഴലിലൂടെ കടന്നുപോകുന്നു", "ഭൂമി ചന്ദ്രന്റെ നിഴലിലൂടെ കടന്നുപോകുന്നു", "സൂര്യൻ ഭൂമിയുടെ നിഴലിലൂടെ കടന്നു പോകുന്നു", "ചന്ദ്രൻ സൂര്യന്റെ നിഴലിലൂടെ കടന്നുപോകുന്നു"], answer: 0 },
+                    { q: "പകൽ സമയത്ത് ചന്ദ്രഗ്രഹണം സാധ്യമാണോ?", options: ["സാധ്യമാണ്", "സാധ്യമല്ല", "ചില സമയങ്ങളിൽ മാത്രം", "സൂര്യഗ്രഹണ സമയത്തു മാത്രം"], answer: 1 },
+                    { q: "എന്താണ് സൂര്യഗ്രഹണം?", options: ["ഭൂമി ചന്ദ്രനെ മറയ്ക്കുന്നു", "ചന്ദ്രൻ സൂര്യനെ മറയ്ക്കുന്നു", "സൂര്യൻ ഭൂമിയെ മറയ്ക്കുന്നു", "ഭൂമി സൂര്യനെ മറയ്ക്കുന്നു"], answer: 1 },
+                    { q: "ചന്ദ്രന്റെ പ്രകാശിത ഭാഗം കറുത്ത വാവു മുതൽ വെളുത്ത വാവ് വരെ കൂടി വരുന്നു. ഇതിന് പറയുന്ന പദം ഏത്?", options: ["വൃദ്ധി", "ക്ഷയം", "ചന്ദ്രഗ്രഹണം", "സൂര്യഗ്രഹണം"], answer: 0 },
+                    { q: "ചന്ദ്രന്റെ പ്രകാശിത ഭാഗം വെളുത്ത വാവ് മുതൽ കറുത്ത വാവു വരെ കുറഞ്ഞു വരുന്നു. ഇതിന് പറയുന്ന പദം ഏത്?", options: ["വൃദ്ധി", "ക്ഷയം", "ചന്ദ്രഗ്രഹണം", "സൂര്യഗ്രഹണം"], answer: 1 },
+                    { q: "ചന്ദ്രനിൽ കാലുകുത്തിയ ആദ്യത്തെ ബഹിരാകാശ സഞ്ചാരി ആരാണ്?", options: ["ജോൺ ഗ്ലെന്ന്", "എഡ്വിൻ ബസ്സ് ആൽഡ്രിൻ", "അലൻ ഷെപാർഡ്", "നീൽ ആംസ്ട്രോങ്ങ്"], answer: 3 },
+                    { q: "ഇന്ത്യയുടെ ആദ്യത്തെ ചാന്ദ്രദൗത്യത്തിന്റെ പേര് എന്ത്?", options: ["ചന്ദ്രയാൻ 1", "ചന്ദ്രയാൻ 2", "മംഗൾയാൻ", "ആര്യഭട്ട"], answer: 0 },
+                    { q: "ചന്ദ്രയാൻ 1 വിക്ഷേപിച്ചത് എന്ന്?", options: ["ഒക്ടോബർ 22, 2007", "ഒക്ടോബർ 22, 2008", "ജൂലൈ 22, 2019", "ജനുവരി 1, 2010"], answer: 1 },
+                    { q: "ചന്ദ്രയാൻ രണ്ടിന്റെ ഭാഗങ്ങളായ ലാൻഡറിന്റെയും റോവറിന്റെയും പേരുകൾ?", options: ["വിക്രം, പ്രഗ്യാൻ", "ലാൻഡർ, റോവർ", "ചന്ദ്രയാൻ 2 ലാൻഡർ, റോവർ", "വികാസ്, പ്രതാം"], answer: 0 },
+                    { q: "സൂര്യഗ്രഹണ സമയത്ത് ഭൂമി, സൂര്യൻ, ചന്ദ്രൻ എന്നിവയിൽ ഏതാണ് ഇടയിൽ വരുന്നത്?", options: ["ഭൂമി", "സൂര്യൻ", "ചന്ദ്രൻ", "ഭൂമിയും സൂര്യനും"], answer: 2 },
+                    { q: "ഭൂമിയുടെ പ്രകൃതിദത്ത ഉപഗ്രഹം?", options: ["ചന്ദ്രയാൻ 1", "ചന്ദ്രയാൻ 2", "ചന്ദ്രൻ", "എഡ്യുസാറ്റ്"], answer: 2 },
+                    { q: "ഇന്ത്യ വിദ്യാഭ്യാസ ആവശ്യങ്ങൾക്കായി വിക്ഷേപിച്ച ഉപഗ്രഹം?", options: ["മൈക്രോസാറ്റ്", "അസ്ട്രോസാറ്റ്", "എഡ്യുസാറ്റ്", "കാർട്ടോസാറ്റ്"], answer: 2 },
+                    { q: "ചന്ദ്രഗ്രഹണ സമയത്ത് ഭൂമി, സൂര്യൻ, ചന്ദ്രൻ എന്നിവയിൽ ഏതാണ് ഇടയിൽ വരുന്നത്?", options: ["ഭൂമി", "സൂര്യൻ", "ചന്ദ്രൻ", "ഭൂമിയും സൂര്യനും"], answer: 0 },
+                    { q: "വേട്ടക്കാരൻ എന്നറിയപ്പെടുന്ന നക്ഷത്രഗണത്തിന്റെ പേര് എന്ത്?", options: ["ഓറിയോൺ", "ഉർസ മേജർ", "കാസിയൊപിയ", "സിറിയസ്"], answer: 0 }
+                ]
+            },
+            {
+                id: 9,
+                number: "അധ്യായം 9",
+                title: "പരിസ്ഥിതിയെ നോവിക്കാതെ",
+                subtitle: "Without Hurting the Environment",
+                color: "from-emerald-400 to-green-600",
+                bgLight: "bg-emerald-50",
+                borderLight: "border-emerald-200",
+                textDark: "text-emerald-700",
+                icon: "🌱",
+                questions: [
+                    { q: "തന്നിരിക്കുന്നവയിൽ ജൈവ മാലിന്യം അല്ലാത്തത് ഏത്?", options: ["പച്ചക്കറികളുടെ അവശിഷ്ടം", "ഉണങ്ങിയ ഇലകൾ", "പോളിത്തീൻ ബാഗ്", "ചീഞ്ഞ പഴം"], answer: 2 },
+                    { q: "ജൈവ വാതകത്തിലെ പ്രധാന ഘടകം?", options: ["പ്രൊപ്പേൻ", "മീഥെയ്ൻ", "ബ്യൂട്ടൈൻ", "എഥൈൻ"], answer: 1 },
+                    { q: "ഫോസിൽ ഇന്ധനമായി പരിഗണിക്കാത്തത് ഏത്?", options: ["പ്രകൃതി വാതകം", "കൽക്കരി", "ഡീസൽ", "ജൈവവാതകം"], answer: 3 },
+                    { q: "പാചക വാതക (LPG) ത്തിലെ പ്രധാന ഘടകം?", options: ["ഹൈഡ്രജൻ", "ബ്യൂട്ടെയ്ൻ", "പ്രൊപ്പെയ്ൻ", "B യും C യും"], answer: 3 },
+                    { q: "അന്തരീക്ഷവായുവിൽ അടങ്ങിയിരിക്കുന്ന നൈട്രജന്റെയും ഓക്സിജന്റെയും ശരിയായ അളവുകൾ?", options: ["78% ഓക്സിജൻ, 21% നൈട്രജൻ", "78% നൈട്രജൻ, 21% ഓക്സിജൻ", "80% നൈട്രജൻ, 20% ഓക്സിജൻ", "80% ഓക്സിജൻ, 20% നൈട്രജൻ"], answer: 1 },
+                    { q: "CFL ബൾബുകൾ അലക്ഷ്യമായി വലിച്ചെറിയുന്നത് മൂലം ഏത് വിഷകരമായ വസ്തുവാണ് മണ്ണിലേക്ക് ചേരുന്നത്?", options: ["മെർക്കുറി", "ലെഡ്", "മാംഗനീസ്", "സിങ്ക്"], answer: 0 },
+                    { q: "കുടിവെള്ള ശുദ്ധീകരണത്തിൽ ജലം അണുവിമുക്തമാക്കാൻ ഉപയോഗിക്കുന്ന പദാർത്ഥം ഏത്?", options: ["ആലം", "ക്ലോറിൻ", "കുമ്മായം", "ഇവയെല്ലാം"], answer: 1 },
+                    { q: "മണ്ണിനെ കുറിച്ചുള്ള പഠനം:", options: ["എക്കോളജി", "ജിയോളജി", "പെഡോളജി", "അനിമോളജി"], answer: 2 },
+                    { q: "പ്ലാസ്റ്റിക് വസ്തുക്കൾ കത്തുന്നതിലൂടെ പുറത്തുവരുന്ന അർബുദത്തിനു കാരണമാകാവുന്ന വാതകം?", options: ["കാർബൺ മോണോക്സൈഡ്", "കാർബൺഡയോക്സൈഡ്", "സൾഫർ ഡയോക്സൈഡ്", "ഡയോക്സിൻ"], answer: 3 },
+                    { q: "ലോക ജല ദിനം:", options: ["മാർച്ച് 22", "മാർച്ച് 21", "ഏപ്രിൽ 21", "ഏപ്രിൽ 22"], answer: 0 },
+                    { q: "ലോക ഭൗമദിനം:", options: ["ജൂൺ 5", "ഏപ്രിൽ 22", "ഡിസംബർ 5", "ഏപ്രിൽ 21"], answer: 1 },
+                    { q: "ലോക മണ്ണ് ദിനം:", options: ["ജൂൺ 5", "നവംബർ 5", "ഡിസംബർ 5", "ജൂലൈ 5"], answer: 2 },
+                    { q: "ലോകമലിനീകരണ നിയന്ത്രണ ദിനം:", options: ["ഡിസംബർ 24", "ഡിസംബർ 3", "ഡിസംബർ 27", "ഡിസംബർ 2"], answer: 3 },
+                    { q: "ജപ്പാനിലെ മിനാമാറ്റ രോഗത്തിന് കാരണമായ രാസവസ്തു?", options: ["ലെഡ്", "കാഡ്മിയം", "മെർക്കുറി", "സിങ്ക്"], answer: 2 },
+                    { q: "യൂട്രോഫിക്കേഷനു കാരണം എന്ത്?", options: ["കാർബൺഡയോക്സൈഡ്", "പ്ലാസ്റ്റിക് മാലിന്യങ്ങൾ", "നൈട്രജൻ അടങ്ങിയ രാസവളങ്ങൾ", "ഇവയെല്ലാം"], answer: 2 },
+                    { q: "ഫാക്ടറികളിൽ നിന്നും പുറത്തുവന്ന ഏത് വാതകമാണ് താജ്മഹലിന്റെ ശരിയായ നിറം നശിപ്പിച്ചത്?", options: ["കാർബൺ മോണോക്സൈഡ്", "സൾഫർ ഡയോക്സൈഡ്", "നൈട്രസ് ഓക്സൈഡ്", "കാർബൺ ഡയോക്സൈഡ്"], answer: 1 }
+                ]
+            },
+            {
+                id: 10,
+                number: "അധ്യായം 10",
+                title: "സമീകൃതാഹാരം സുരക്ഷിത ഭക്ഷണം",
+                subtitle: "Balanced Diet, Safe Food",
+                color: "from-teal-400 to-cyan-600",
+                bgLight: "bg-teal-50",
+                borderLight: "border-teal-200",
+                textDark: "text-teal-700",
+                icon: "🥗",
+                questions: [
+                    { q: "പാലിലെ ജലാംശം തിരിച്ചറിയാൻ ഉപയോഗിക്കുന്ന ഉപകരണം:", options: ["ബാരോമീറ്റർ", "ലാക്ടോമീറ്റർ", "ഹൈഡ്രോമീറ്റർ", "ഇവ ഏതുമല്ല"], answer: 1 },
+                    { q: "ഭക്ഷ്യസുരക്ഷാ നിയമം നിലവിൽ വന്ന വർഷം?", options: ["2005", "2003", "2004", "2006"], answer: 3 },
+                    { q: "കൃത്രിമമായി പഴങ്ങൾ പഴുപ്പിക്കാൻ ഉപയോഗിക്കുന്ന രാസവസ്തു ഏതാണ്?", options: ["അജിനോമോട്ടോ", "സോഡിയം ബെൻസോയേറ്റ്", "കാൽസ്യം കാർബൈഡ്", "പൊട്ടാസ്യം സൾഫേറ്റ്"], answer: 2 },
+                    { q: "പാൽ കേടുകൂടാതെ സൂക്ഷിക്കുന്നതിനുള്ള മാർഗം?", options: ["പ്രിസർവേറ്റീവുകൾ", "പാസ്ചറൈസേഷൻ", "തിളപ്പിക്കൽ", "ഇവ ഏതുമല്ല"], answer: 1 },
+                    { q: "പാസ്ചറൈസേഷൻ ആവിഷ്കരിച്ച ഫ്രഞ്ച് ശാസ്ത്രജ്ഞൻ?", options: ["ലൂയിസ് പാസ്ചർ", "എഡ്വാർഡ് ജന്നർ", "അലക്സാണ്ടർ ഫ്ലെമിങ്", "ഇവരാരുമല്ല"], answer: 0 },
+                    { q: "ചൈനീസ് റസ്റ്റോറന്റ് സിൻഡ്രോം എന്ന രോഗത്തിനു കാരണം എന്താണ്?", options: ["പാക്കറ്റിൽ ആക്കാത്ത ഭക്ഷണം കഴിക്കുന്നത്", "അജിനോമോട്ടോ ചേർത്ത ഭക്ഷണം കഴിക്കുന്നത്", "പ്രിസർവേറ്റീവുകൾ ചേർത്ത ഭക്ഷണം കഴിക്കുന്നത്", "ഇവയേതുമല്ല"], answer: 1 },
+                    { q: "മഞ്ഞൾ പൊടിയിൽ ഉപയോഗിക്കുന്ന മായം?", options: ["ഇൻഡിഗോ കാർമിൻ", "കാർമോസിൻ", "ഫാസ്റ്റ് ഗ്രീൻ", "മെറ്റാനിൽ യെല്ലോ"], answer: 3 },
+                    { q: "ബോട്ടുലിസം എന്ന മാരക ഭക്ഷ്യവിഷബാധയ്ക്ക് കാരണമാവുന്ന ബാക്ടീരിയ ഏത്?", options: ["വിബ്രിയോ കോക്കസ്", "സാൽമോണല്ല", "ട്യൂബർകുലെ ബാസില്ലസ്", "ക്ലോസ്ട്രിഡിയം ബോട്ടുലിനം"], answer: 3 },
+                    { q: "പാലിലെ അന്നജത്തിന്റെ സാന്നിധ്യം തിരിച്ചറിയാൻ ഉപയോഗിക്കുന്ന ലായനി?", options: ["സോഡിയം ലായനി", "പൊട്ടാസ്യം ലായനി", "അയഡിൻ ലായനി", "മഗ്നീഷ്യം ലായനി"], answer: 2 },
+                    { q: "ഫോർമാലിൻ ഉപയോഗിച്ചുകൊണ്ട് കേടുകൂടാതെ സൂക്ഷിക്കുന്ന ഭക്ഷ്യവസ്തു?", options: ["മാംസം", "പാൽ", "മത്സ്യം", "പഴങ്ങൾ"], answer: 2 },
+                    { q: "പാസ്ചറൈസേഷനിൽ പാൽ ചൂടാക്കുന്ന ഏറ്റവും കൂടിയ താപനില?", options: ["20°C", "70°C", "100°C", "120°C"], answer: 1 },
+                    { q: "പാസ്ചറൈസേഷനിൽ 70°C താപനിലയിൽ ചൂടാക്കിയ പാൽ ഏത് താപനിലയിലേക്കാണ് തണുപ്പിക്കുന്നത്?", options: ["10°C", "15°C", "20°C", "25°C"], answer: 0 },
+                    { q: "ഭക്ഷണ പാക്കറ്റുകളിൽ ഒരു ചതുരത്തിനകത്ത് പച്ചനിറത്തിലുള്ള വൃത്തം എന്താണ് സൂചിപ്പിക്കുന്നത്?", options: ["സസ്യാഹാരം", "നല്ല ഗുണമേന്മയുള്ളത്", "മാംസാഹാരം", "പ്രിസർവേറ്റീവ്കൾ ചേർക്കാത്തത്"], answer: 0 },
+                    { q: "മാംസ്യത്തിന്റെ അഭാവം മൂലം കുട്ടികളിൽ കണ്ടുവരുന്ന ഒരു രോഗം?", options: ["അനീമിയ", "മരാസ്മസ്", "റിക്കറ്റ്സ്", "ക്വാഷിയോർക്കർ"], answer: 3 },
+                    { q: "പാൽ തൈരാവുന്നതിനു കാരണമായ ബാക്ടീരിയ?", options: ["റൈസോബിയം", "അസറ്റോബാക്ടർ", "ട്യൂബർകുലോസിസ്", "ലാക്ടോബാസിലസ്"], answer: 3 },
+                    { q: "ജീവകം A യുടെ അപര്യാപ്തത എന്തിന് കാരണമാകുന്നു?", options: ["സ്കർവി", "ഗോയിറ്റർ", "അനീമിയ", "നിശാന്ധത"], answer: 3 }
+                ]
+            }
+        ];
+
+        // App State Variables
+        let currentChapter = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        // DOM Elements
+        const homeScreen = document.getElementById('home-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const chaptersGrid = document.getElementById('chapters-grid');
+        const totalQuestionsBadge = document.getElementById('total-questions-badge');
+        
+        const quizChapterTitle = document.getElementById('quiz-chapter-title');
+        const questionCounter = document.getElementById('question-counter');
+        const liveScoreEl = document.getElementById('live-score');
+        const progressBar = document.getElementById('progress-bar');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackSubtitle = document.getElementById('feedback-subtitle');
+        const nextBtn = document.getElementById('next-btn');
+
+        /**
+         * Initialize the application by rendering all chapter cards & total count
+         */
+        function initApp() {
+            chaptersGrid.innerHTML = '';
+            let totalQuestions = 0;
+
+            chaptersData.forEach(chapter => {
+                totalQuestions += chapter.questions.length;
+                const card = document.createElement('button');
+                card.onclick = () => startChapter(chapter.id);
+                card.className = `group text-left bg-white rounded-3xl p-5 shadow-sm hover:shadow-lg border ${chapter.borderLight} transition-all duration-200 hover:-translate-y-1 active:scale-98 flex items-start gap-4 w-full`;
+                card.innerHTML = `
+                    <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br ${chapter.color} text-white flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition-transform">
+                        ${chapter.icon}
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-bold ${chapter.textDark} ${chapter.bgLight} px-2.5 py-0.5 rounded-full">
+                                ${chapter.number}
+                            </span>
+                            <span class="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                ${chapter.questions.length} ചോദ്യങ്ങൾ
+                            </span>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors">
+                            ${chapter.title}
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1 truncate font-medium">
+                            ${chapter.subtitle}
+                        </p>
+                    </div>
+                `;
+                chaptersGrid.appendChild(card);
+            });
+
+            totalQuestionsBadge.textContent = `ആകെ ${totalQuestions} ചോദ്യങ്ങൾ • ${chaptersData.length} അധ്യായങ്ങൾ`;
+        }
+
+        /**
+         * Switch active screen view
+         */
+        function showScreen(screenId) {
+            homeScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            resultsScreen.classList.add('hidden');
+
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Start a selected chapter quiz
+         */
+        function startChapter(chapterId) {
+            currentChapter = chaptersData.find(c => c.id === chapterId);
+            if (!currentChapter) return;
+
+            currentQuestionIndex = 0;
+            score = 0;
+            liveScoreEl.textContent = score;
+            quizChapterTitle.textContent = `${currentChapter.number}: ${currentChapter.title}`;
+
+            showScreen('quiz-screen');
+            renderQuestion();
+        }
+
+        /**
+         * Render the current question and its 4 options
+         */
+        function renderQuestion() {
+            hasAnswered = false;
+            const totalQ = currentChapter.questions.length;
+            const qObj = currentChapter.questions[currentQuestionIndex];
+
+            // Update progress & counter
+            questionCounter.textContent = `ചോദ്യം ${currentQuestionIndex + 1} / ${totalQ}`;
+            const progressPercent = (currentQuestionIndex / totalQ) * 100;
+            progressBar.style.width = `${Math.max(progressPercent, 4)}%`;
+
+            // Set question text
+            questionText.textContent = `${currentQuestionIndex + 1}. ${qObj.q}`;
+
+            // Hide feedback and next button
+            feedbackBox.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+
+            // Change next button text on last question
+            if (currentQuestionIndex === totalQ - 1) {
+                nextBtn.innerHTML = `ഫലം കാണുക
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>`;
+            } else {
+                nextBtn.innerHTML = `അടുത്ത ചോദ്യം
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>`;
+            }
+
+            // Render 4 options (a, b, c, d)
+            const optionLetters = ['a', 'b', 'c', 'd'];
+            optionsContainer.innerHTML = '';
+
+            qObj.options.forEach((optText, index) => {
+                const btn = document.createElement('button');
+                btn.id = `option-${index}`;
+                btn.onclick = () => selectOption(index);
+                btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-400 hover:bg-blue-50/40 flex items-center gap-3.5 text-slate-800 font-semibold text-base sm:text-lg focus:outline-none";
+                btn.innerHTML = `
+                    <span class="letter-badge w-9 h-9 shrink-0 rounded-xl bg-slate-100 text-slate-700 font-bold flex items-center justify-center text-sm uppercase">
+                        ${optionLetters[index]}
+                    </span>
+                    <span class="flex-grow leading-snug">${optText}</span>
+                    <span class="status-icon shrink-0"></span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        /**
+         * Handle option selection & show instant feedback
+         */
+        function selectOption(selectedIndex) {
+            if (hasAnswered) return;
+            hasAnswered = true;
+
+            const qObj = currentChapter.questions[currentQuestionIndex];
+            const correctIndex = qObj.answer;
+            const totalQ = currentChapter.questions.length;
+
+            // Update progress bar
+            const progressPercent = ((currentQuestionIndex + 1) / totalQ) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            // Disable all option buttons
+            const allButtons = optionsContainer.querySelectorAll('button');
+            allButtons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.add('cursor-default');
+                btn.classList.remove('hover:border-blue-400', 'hover:bg-blue-50/40');
+            });
+
+            const selectedBtn = document.getElementById(`option-${selectedIndex}`);
+            const correctBtn = document.getElementById(`option-${correctIndex}`);
+
+            const checkIconSVG = `<svg class="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>`;
+            const crossIconSVG = `<svg class="w-6 h-6 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>`;
+
+            if (selectedIndex === correctIndex) {
+                score++;
+                liveScoreEl.textContent = score;
+
+                selectedBtn.classList.remove('border-slate-200', 'bg-white');
+                selectedBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                selectedBtn.querySelector('.letter-badge').className = "letter-badge w-9 h-9 shrink-0 rounded-xl bg-emerald-500 text-white font-bold flex items-center justify-center text-sm uppercase";
+                selectedBtn.querySelector('.status-icon').innerHTML = checkIconSVG;
+
+                feedbackBox.className = "mt-6 p-4 rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 flex items-center gap-3 animate-fade-in";
+                feedbackIcon.innerHTML = `<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center">${checkIconSVG}</div>`;
+                feedbackTitle.textContent = "ശരിയാണ്!";
+                feedbackSubtitle.textContent = "വളരെ നന്നായി ചെയ്തു. അടുത്ത ചോദ്യത്തിലേക്ക് പോകാം.";
+            } else {
+                selectedBtn.classList.remove('border-slate-200', 'bg-white');
+                selectedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-900');
+                selectedBtn.querySelector('.letter-badge').className = "letter-badge w-9 h-9 shrink-0 rounded-xl bg-rose-500 text-white font-bold flex items-center justify-center text-sm uppercase";
+                selectedBtn.querySelector('.status-icon').innerHTML = crossIconSVG;
+
+                // Reveal the right answer in green
+                correctBtn.classList.remove('border-slate-200', 'bg-white');
+                correctBtn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                correctBtn.querySelector('.letter-badge').className = "letter-badge w-9 h-9 shrink-0 rounded-xl bg-emerald-500 text-white font-bold flex items-center justify-center text-sm uppercase";
+                correctBtn.querySelector('.status-icon').innerHTML = checkIconSVG;
+
+                feedbackBox.className = "mt-6 p-4 rounded-2xl border border-rose-200 bg-rose-50 text-rose-800 flex items-center gap-3 animate-fade-in";
+                feedbackIcon.innerHTML = `<div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center">${crossIconSVG}</div>`;
+                feedbackTitle.textContent = "തെറ്റാണ്!";
+                feedbackSubtitle.textContent = `ശരിയായ ഉത്തരം: ${qObj.options[correctIndex]}`;
+            }
+
+            feedbackBox.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+        }
+
+        /**
+         * Move to next question or show final results
+         */
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentChapter.questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        /**
+         * Display Results Screen
+         */
+        function showResults() {
+            const totalQ = currentChapter.questions.length;
+            const percentage = Math.round((score / totalQ) * 100);
+
+            document.getElementById('result-chapter').textContent = `${currentChapter.number}: ${currentChapter.title}`;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-total').textContent = totalQ;
+            document.getElementById('final-percentage').textContent = `${percentage}%`;
+
+            const emojiEl = document.getElementById('result-emoji');
+            const headingEl = document.getElementById('result-heading');
+            const messageEl = document.getElementById('result-message');
+
+            if (percentage === 100) {
+                emojiEl.textContent = "🏆";
+                headingEl.textContent = "അത്യുജ്ജ്വല പ്രകടനം!";
+                messageEl.textContent = "എല്ലാ ചോദ്യങ്ങൾക്കും ശരിയായ ഉത്തരം നൽകി! മിടുക്കൻ/മിടുക്കി. ഇതേ മികവ് തുടരൂ.";
+            } else if (percentage >= 75) {
+                emojiEl.textContent = "🎉";
+                headingEl.textContent = "വളരെ നന്നായി!";
+                messageEl.textContent = "മികച്ച സ്കോർ നേടിയിരിക്കുന്നു. കുറച്ച് കൂടി പരിശീലിച്ചാൽ മുഴുവൻ മാർക്കും നേടാം!";
+            } else if (percentage >= 50) {
+                emojiEl.textContent = "👍";
+                headingEl.textContent = "നല്ല ശ്രമം!";
+                messageEl.textContent = "നന്നായി പരിശ്രമിച്ചു. ഈ അധ്യായം ഒന്നുകൂടി വായിച്ച് വീണ്ടും ശ്രമിച്ചു നോക്കൂ.";
+            } else {
+                emojiEl.textContent = "📚";
+                headingEl.textContent = "തുടർന്നും പരിശീലിക്കാം!";
+                messageEl.textContent = "സാരമില്ല, തെറ്റുകളിൽ നിന്നാണ് നാം പഠിക്കുന്നത്. പാഠഭാഗം നന്നായി വായിച്ച് വീണ്ടും പരീക്ഷ എഴുതൂ.";
+            }
+
+            showScreen('results-screen');
+        }
+
+        /**
+         * Retry the current chapter
+         */
+        function retryChapter() {
+            if (currentChapter) {
+                startChapter(currentChapter.id);
+            }
+        }
+
+        /**
+         * Return to home screen
+         */
+        function goHome() {
+            showScreen('home-screen');
+        }
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
+```
